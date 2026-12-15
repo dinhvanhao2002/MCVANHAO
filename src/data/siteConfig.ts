@@ -1,6 +1,6 @@
 import { p } from "./profile";
 export const site = {
-  url: "",
+  url: "https://mcvanhao.pages.dev",
   title: "MC " + p.name + " | MC sự kiện & tiệc cưới Hà Nội",
   description:
     p.brand +
