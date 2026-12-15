@@ -66,3 +66,4 @@ Trong Workers & Pages, tạo dự án Pages và chọn kết nối GitHub. Cấp
 Mở dự án Pages, chọn Custom domains và thêm tên miền. Làm theo bước xác minh DNS trên màn hình. Với miền gốc, thêm miền vào tài khoản Cloudflare và cấu hình nameserver theo hướng dẫn. Với tên miền phụ dùng DNS bên ngoài, liên kết tên miền trong Pages trước rồi thêm CNAME trỏ tới địa chỉ pages.dev. Sau khi HTTPS hoạt động, sửa siteConfig.ts và push lại.
 
 [Hướng dẫn tên miền của Cloudflare](https://developers.cloudflare.com/pages/configuration/custom-domains/)
+# MCVANHAO
