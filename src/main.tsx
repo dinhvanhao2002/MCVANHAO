@@ -29,7 +29,7 @@ import { p } from "./data/profile";
 import { site } from "./data/siteConfig";
 import { photos } from "./data/gallery";
 import { services } from "./data/services";
-import { skills } from "./data/skills";
+import { skills, strength } from "./data/skills";
 import { timeline } from "./data/timeline";
 import { events } from "./data/events";
 import { videos } from "./data/videos";
@@ -268,6 +268,12 @@ function Home() {
           <details>
             <summary>Kinh nghiệm và chuyên môn</summary>
             <Facts data={skills} />
+            {strength && (
+              <div className="mt-4">
+                <b className="block mb-1.5">Thế mạnh cá nhân</b>
+                <p className="!my-0">{strength}</p>
+              </div>
+            )}
           </details>
         </div>
       </section>
@@ -280,7 +286,7 @@ function Home() {
             <article key={t.title}>
               <b>{t.date}</b>
               <h3>{t.title}</h3>
-              <p>{t.text}</p>
+              <FormattedBody text={t.text} />
             </article>
           ))}
         </div>
@@ -319,6 +325,70 @@ function Home() {
     </>
   );
 }
+function FormattedBody({ text, className = "" }: { text: string; className?: string }) {
+  return (
+    <div className={`space-y-4 leading-relaxed ${className}`}>
+      {text.split("\n\n").map((block, idx) => {
+        const lines = block.split("\n");
+        const bullets = lines.filter((l) => l.startsWith("- "));
+        const lead = lines.filter((l) => !l.startsWith("- "));
+        return (
+          <div key={idx} className="space-y-2">
+            {lead.map((line, lIdx) => {
+              const colon = line.indexOf(":");
+              if (idx === 0 && lIdx === 0 && lines.length > 1) {
+                return (
+                  <p key={lIdx} className="!opacity-100 font-semibold !mb-2">
+                    {line}
+                  </p>
+                );
+              }
+              if (colon > 0 && colon <= 45) {
+                return (
+                  <p key={lIdx} className="!opacity-90">
+                    <strong className="font-semibold !opacity-100">
+                      {line.slice(0, colon + 1)}
+                    </strong>
+                    {line.slice(colon + 1)}
+                  </p>
+                );
+              }
+              return (
+                <p key={lIdx} className="!opacity-85">
+                  {line}
+                </p>
+              );
+            })}
+            {!!bullets.length && (
+              <ul className="list-disc pl-6 space-y-2">
+                {bullets.map((item, bIdx) => {
+                  const content = item.slice(2);
+                  const colon = content.indexOf(":");
+                  return (
+                    <li key={bIdx} className="pl-1">
+                      {colon > 0 ? (
+                        <>
+                          <strong className="font-semibold">
+                            {content.slice(0, colon + 1)}
+                          </strong>
+                          <span className="opacity-85">
+                            {content.slice(colon + 1)}
+                          </span>
+                        </>
+                      ) : (
+                        <span className="opacity-85">{content}</span>
+                      )}
+                    </li>
+                  );
+                })}
+              </ul>
+            )}
+          </div>
+        );
+      })}
+    </div>
+  );
+}
 function Stories() {
   return (
     <section className="light">
@@ -340,7 +410,12 @@ const links = [
   [c.email, c.email && "mailto:" + c.email],
 ].filter(([, url]) => url && !/cập nhật/i.test(url));
 const socials = links.map(([name, url]) => (
-  <a key={url} href={url}>
+  <a
+    key={url}
+    href={url}
+    target={url.startsWith("http") ? "_blank" : undefined}
+    rel={url.startsWith("http") ? "noopener noreferrer" : undefined}
+  >
     {name} ↗
   </a>
 ));
@@ -446,9 +521,15 @@ function App() {
                   <small>
                     {[e.time, e.place, e.role].filter(Boolean).join(" · ")}
                   </small>
-                  <p>{e.body}</p>
-                  {e.video && <a href={e.video}>Xem video ↗</a>}
-                  <Gallery album={e.album} />
+                  <FormattedBody text={e.body} className="my-8 max-w-[760px]" />
+                  {e.video && (
+                    <a className="link" href={e.video}>
+                      Xem video ↗
+                    </a>
+                  )}
+                  <div className="mt-10">
+                    <Gallery album={e.album} />
+                  </div>
                 </section>
               }
             />

@@ -353,6 +353,30 @@ article {
   border-radius: 30px;
   font-size: 13px;
 }
+.gallery-track {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+  cursor: grab;
+}
+.gallery-track::-webkit-scrollbar {
+  display: none;
+}
+.gallery-track:active {
+  cursor: grabbing;
+}
+.gallery-card {
+  width: calc((100% - 32px) / 3);
+  aspect-ratio: 4 / 5;
+  background: #141414;
+}
+.gallery-overlay {
+  background: linear-gradient(
+    to top,
+    rgba(8, 8, 8, 0.88) 0%,
+    rgba(8, 8, 8, 0.25) 42%,
+    transparent 75%
+  );
+}
 dialog[open] {
   background: #090909f7;
   color: white;
@@ -420,6 +444,9 @@ footer em {
   }
   .split {
     gap: 4vw;
+  }
+  .gallery-card {
+    width: calc((100% - 16px) / 2);
   }
 }
 @media (max-width: 760px) {
@@ -528,6 +555,9 @@ footer em {
   }
   footer {
     padding-bottom: 110px;
+  }
+  .gallery-card {
+    width: 78%;
   }
 }
 @media (prefers-reduced-motion: reduce) {

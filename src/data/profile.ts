@@ -1,6 +1,6 @@
 export const p = {
   name: "Đinh Văn Hảo",
-  brand: "MC Hảo",
+  brand: "MC Văn Hảo",
   slogan: "Dẫn bằng đam mê – Chạm bằng cảm xúc.",
   role: "Event & Wedding MC",
   area: "Hà Nội và các tỉnh lân cận",
