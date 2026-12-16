@@ -14,7 +14,7 @@ export function Arrows({ move }: { move: (n: number) => void }) {
   );
 }
 export function Gallery({
-  album = photos.map((x) => x.id),
+  album = Object.values(photos).map((photo) => photo.id),
   showAllLabel = false,
 }: {
   album?: number[];

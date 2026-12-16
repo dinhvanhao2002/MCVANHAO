@@ -6,7 +6,7 @@ export const p = {
   area: "Hà Nội và các tỉnh lân cận",
   quote:
     "Mỗi sự kiện là một câu chuyện riêng, và tôi mong muốn trở thành người kết nối những cảm xúc, góp phần tạo nên những khoảnh khắc đáng nhớ.",
-  hero: [1, 2, 0, 3],
+  hero: [1, 0, 3],
   portrait: 3,
   facts: {
     "Ngày sinh": "16/05/2002",

@@ -22,7 +22,7 @@ Sửa các file UTF-8 trong src/data rồi lưu.
 
 Ảnh gốc tại thư mục chính được giữ riêng. Website dùng các bản WebP trong public/images/gallery. ID 0–3 tương ứng anhchandung1–4, 4 đến 7 lần lượt là anhchao, anhdockichban, anhgoc1 và anhhat.
 
-Để thêm ảnh thứ chín, lưu 8-600.webp và 8-1800.webp theo chiều rộng tương ứng và giữ nguyên tỷ lệ. Thêm một mảng nhãn vào cuối danh sách trước .map trong gallery.ts. Điều chỉnh ratio nếu ảnh không vuông. Giữ thứ tự để ID cũ không đổi. Có thể thêm đối tượng bằng photos.push với id bằng photos.length, tags, src, thumb và ratio để dùng thư mục /images/profile/, /images/events/, /images/services/ hoặc /images/blog/. Chỉ gắn nhãn sự kiện thật khi đã xác nhận nguồn ảnh.
+Để thêm ảnh, dùng một ID mới, ví dụ 8, và lưu 8-600.webp và 8-1800.webp theo chiều rộng tương ứng. Thêm mục 8 cùng các nhãn vào photoTags trong gallery.ts. Điều chỉnh ratio nếu ảnh không vuông. Giữ nguyên ID của các ảnh hiện có. Chỉ gắn nhãn sự kiện thật khi đã xác nhận nguồn ảnh.
 
 ## 5. Sự kiện
 
