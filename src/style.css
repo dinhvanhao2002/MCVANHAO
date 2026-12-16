@@ -173,10 +173,12 @@ footer {
   left: 28%;
   width: 94%;
   opacity: 0;
-  transition: opacity 0.85s;
+  transform: scale(1.035);
+  transition: opacity 0.85s, transform 5s ease-out;
 }
 .back img.visible {
   opacity: 1;
+  transform: scale(1);
 }
 .back:after {
   content: "";

@@ -130,6 +130,14 @@ function Hero() {
     { scrollY } = useScroll(),
     y = useTransform(scrollY, [0, 1000], [0, 90]),
     reduce = useReducedMotion();
+  useEffect(() => {
+    if (reduce || p.hero.length < 2) return;
+    const timer = window.setInterval(
+      () => set((current) => (current + 1) % p.hero.length),
+      5000,
+    );
+    return () => window.clearInterval(timer);
+  }, [reduce]);
   return (
     <section id="home">
       <motion.div className="back" style={{ y: reduce ? 0 : y }}>
