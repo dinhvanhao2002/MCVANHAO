@@ -1,20 +1,5 @@
 export const services = [
   [
-    "Tiệc cưới",
-    "Kết nối câu chuyện tình yêu của đôi bạn với những lời chúc từ gia đình và bạn bè.",
-    0,
-  ],
-  [
-    "Lễ thành hôn",
-    "Dẫn dắt nghi thức trao nhẫn, lời thề và lời tri ân cha mẹ.",
-    3,
-  ],
-  [
-    "Lễ ăn hỏi",
-    "Giới thiệu hai bên gia đình và điều phối trình tự trao lễ.",
-    2,
-  ],
-  [
     "Year End Party",
     "Cùng tập thể nhìn lại một năm qua các phần tổng kết, vinh danh và giao lưu.",
     1,

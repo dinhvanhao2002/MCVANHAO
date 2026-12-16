@@ -105,7 +105,7 @@ nav a {
 }
 .btn,
 .round,
-.filter {
+.gallery-label {
   border: 1px solid #ffffff70;
   justify-content: center;
 }
@@ -129,8 +129,7 @@ nav a {
 }
 .btn.fill,
 .btn:hover,
-.filter:hover,
-.filter[aria-pressed="true"],
+.gallery-label,
 .quick {
   background: var(--gold);
   color: var(--ink);
@@ -347,7 +346,7 @@ article {
   border-left: 1px solid var(--gold);
   padding: 0 0 20px 26px;
 }
-.filter {
+.gallery-label {
   padding: 7px 14px;
   border-radius: 30px;
   font-size: 13px;

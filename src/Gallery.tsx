@@ -15,38 +15,23 @@ export function Arrows({ move }: { move: (n: number) => void }) {
 }
 export function Gallery({
   album = photos.map((x) => x.id),
-  filters = false,
+  showAllLabel = false,
 }: {
   album?: number[];
-  filters?: boolean;
+  showAllLabel?: boolean;
 }) {
   const [opened, show] = useState(false),
-    [tag, set] = useState("Tất cả"),
     [i, select] = useState(0),
     ref = useRef<HTMLDialogElement>(null),
     start = useRef(0);
-  const items = album
-    .map((id) => photos[id])
-    .filter((x) => tag === "Tất cả" || x.tags.includes(tag));
+  const items = album.map((id) => photos[id]);
   const move = (d: number) =>
     select((v) => (v + d + items.length) % items.length);
   return (
     <>
-      {filters && (
-        <div className="flex flex-wrap gap-2 mb-8">
-          {["Tất cả", ...new Set(photos.flatMap((x) => x.tags))].map((t) => (
-            <button
-              className="filter"
-              key={t}
-              aria-pressed={t === tag}
-              onClick={() => {
-                set(t);
-                select(0);
-              }}
-            >
-              {t}
-            </button>
-          ))}
+      {showAllLabel && (
+        <div className="flex mb-8">
+          <span className="gallery-label">Tất cả</span>
         </div>
       )}
       <div className="columns-2 md:columns-3 lg:columns-4 gap-4">

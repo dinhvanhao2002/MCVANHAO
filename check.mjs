@@ -1,4 +1,5 @@
 import { chromium } from "playwright";
+import assert from "node:assert/strict";
 const b = await chromium.launch({ channel: "chrome" });
 try {
   const t = await b.newPage({
@@ -12,8 +13,11 @@ try {
     await t.waitForTimeout(1100);
     await t.screenshot({ path: width + ".png" });
     console.log(await t.evaluate(() => document.body.scrollWidth));
-    await t.locator(".filter").nth(1).click({ timeout: 2000 });
-    await t.locator(".group").first().click();
+    const portfolio = t.locator("#portfolio");
+    assert.deepEqual(await portfolio.locator(".gallery-label").allTextContents(), [
+      "Tất cả",
+    ]);
+    await portfolio.locator(".group").first().click();
     await t.keyboard.press("ArrowRight");
     console.log(await t.locator("dialog img").getAttribute("src"));
     await t.keyboard.press("Escape");

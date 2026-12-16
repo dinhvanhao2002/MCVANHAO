@@ -289,7 +289,7 @@ function Home() {
       <section id="portfolio">
         <small>Portfolio</small>
         <h2>Dấu ấn sân khấu</h2>
-        <Gallery filters />
+        <Gallery showAllLabel />
       </section>
       {!!videos.length && (
         <section>
