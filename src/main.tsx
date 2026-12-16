@@ -110,7 +110,7 @@ function Header() {
           </Link>
         ))}
       </nav>
-      <a className="btn book" href={c.zalo}>
+      <a className="btn book" href={c.zalo} target="_blank" rel="noopener">
         <CalendarDays />
         Đặt lịch MC
       </a>
@@ -161,7 +161,7 @@ function Hero() {
             Khám phá Profile
             <ArrowDown />
           </a>
-          <a className="btn" href={c.zalo}>
+          <a className="btn" href={c.zalo} target="_blank" rel="noopener">
             Liên hệ đặt lịch
             <ArrowUpRight />
           </a>
@@ -223,7 +223,7 @@ function Services() {
               {i === j && (
                 <div>
                   <p>{s.text}</p>
-                  <a href={c.zalo} className="link">
+                  <a href={c.zalo} className="link" target="_blank" rel="noopener">
                     Liên hệ đặt lịch <ArrowUpRight />
                   </a>
                 </div>
@@ -392,7 +392,13 @@ function Contact() {
           <ArrowUp />
         </a>
       </footer>
-      <a href={c.zalo} aria-label="Đặt lịch qua Zalo" className="quick round">
+      <a
+        href={c.zalo}
+        target="_blank"
+        rel="noopener"
+        aria-label="Đặt lịch qua Zalo"
+        className="quick round"
+      >
         <CalendarDays />
       </a>
     </>
