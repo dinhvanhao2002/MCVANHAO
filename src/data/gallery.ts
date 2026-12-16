@@ -2,7 +2,6 @@ const stage = "Sân khấu",
   host = "Dẫn chương trình",
   portrait = "Chân dung";
 const photoTags = {
-  0: [portrait, host],
   1: [host, portrait],
   3: [portrait],
   4: ["Cúi chào", stage],

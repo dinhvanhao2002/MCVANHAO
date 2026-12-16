@@ -18,7 +18,7 @@ export const services = [
   [
     "Sinh nhật, kỷ niệm",
     "Gợi mở những kỷ niệm thân tình qua lời kể và lời chúc.",
-    0,
+    3,
   ],
   [
     "Sự kiện doanh nghiệp",
