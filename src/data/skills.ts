@@ -1,6 +1,6 @@
-import { p } from "./profile";
 export const skills = {
-  "Kinh nghiệm": p.experience + " kinh nghiệm dẫn chương trình sự kiện.",
+  "Kinh nghiệm":
+    "Có kinh nghiệm dẫn Year End Party và các sự kiện nội bộ doanh nghiệp, luôn chủ động học hỏi và trau dồi kỹ năng dẫn chương trình.",
   "Lĩnh vực dẫn chương trình":
     "Year End Party, Gala Dinner, sự kiện doanh nghiệp, sinh nhật, hội nghị và khai trương.",
   "Phong cách dẫn":
