@@ -300,29 +300,108 @@ function Home() {
           ))}
         </div>
       </section>
-      <section id="portfolio">
-        <small>Portfolio</small>
-        <h2>Dấu ấn sân khấu</h2>
-        <Gallery showAllLabel />
-      </section>
-      {!!videos.length && (
-        <section>
-          <h2>Video sân khấu</h2>
-          {videos.map((v) => (
-            <a
-              className="block"
-              key={v.url}
-              href={v.url}
-              target="_blank"
-              rel="noopener"
-            >
-              {v.title} ↗
-            </a>
-          ))}
-        </section>
-      )}
+      <PortfolioSection />
       {!!posts.length && <Stories />}
     </>
+  );
+}
+function PortfolioSection() {
+  const [tab, setTab] = useState<"photos" | "voiceoff" | "singing">("photos");
+  const voiceOffVideos = videos.filter((v) => v.tag === "Voice Off");
+  const singingVideos = videos.filter((v) => v.tag === "Ca hát");
+  const tabs: { id: "photos" | "voiceoff" | "singing"; label: string }[] = [
+    { id: "photos", label: "Hình ảnh" },
+    ...(voiceOffVideos.length
+      ? [{ id: "voiceoff" as const, label: "Voice Off" }]
+      : []),
+    ...(singingVideos.length
+      ? [{ id: "singing" as const, label: "Ca hát" }]
+      : []),
+  ];
+  const activeVideos = tab === "voiceoff" ? voiceOffVideos : singingVideos;
+
+  return (
+    <section id="portfolio">
+      <small>Portfolio</small>
+      <h2>Dấu ấn sân khấu</h2>
+      <div className="flex flex-wrap gap-3 mb-8" role="tablist" aria-label="Danh mục Portfolio">
+        {tabs.map((t) => {
+          const active = tab === t.id;
+          return (
+            <button
+              key={t.id}
+              type="button"
+              role="tab"
+              aria-selected={active}
+              onClick={() => setTab(t.id)}
+              className={
+                active
+                  ? "gallery-label"
+                  : "px-[14px] py-[7px] rounded-[30px] text-[13px] border border-white/25 text-white/80 hover:border-[var(--gold)] hover:text-[var(--gold)]"
+              }
+            >
+              {t.label}
+            </button>
+          );
+        })}
+      </div>
+
+      {tab === "photos" ? (
+        <Gallery />
+      ) : (
+        <div
+          className={
+            activeVideos.length > 1 ? "grid gap-6 md:grid-cols-2" : "max-w-3xl"
+          }
+        >
+          {activeVideos.map((v) => {
+            const isLocalVideo = /\.(mp4|webm|mov)$/i.test(v.url);
+            return (
+              <div
+                key={v.url}
+                className="rounded-sm overflow-hidden border border-white/15 bg-[#141414] hover:border-[var(--gold)]/60 transition-colors"
+              >
+                {isLocalVideo ? (
+                  <video
+                    className="w-full aspect-video bg-black object-contain"
+                    src={v.url}
+                    controls
+                    playsInline
+                    preload="metadata"
+                  />
+                ) : (
+                  <a
+                    className="block p-6 hover:text-[var(--gold)]"
+                    href={v.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    {v.title} ↗
+                  </a>
+                )}
+                {(v.title || v.description) && (
+                  <div className="p-5">
+                    {v.tag && (
+                      <span className="inline-block text-[11px] uppercase tracking-[0.2em] text-[var(--gold)] mb-1.5">
+                        {v.tag}
+                      </span>
+                    )}
+                    {v.title && (
+                      <h3 className={`!mt-0 text-xl ${v.description ? "!mb-2" : "!mb-0"}`}>
+                        {v.title}
+                      </h3>
+                    )}
+                    {v.description && (
+                      <p className="!my-0 text-sm opacity-80">{v.description}</p>
+                    )}
+                  </div>
+                )}
+              </div>
+            );
+          })}
+        </div>
+      )}
+    </section>
   );
 }
 function FormattedBody({ text, className = "" }: { text: string; className?: string }) {

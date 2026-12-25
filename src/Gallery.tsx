@@ -17,7 +17,7 @@ export function Arrows({ move }: { move: (n: number) => void }) {
 }
 
 export function Gallery({
-  album = [1, 4, 3, 5, 6, 7],
+  album = [8, 9],
   showAllLabel = false,
 }: {
   album?: number[];
@@ -123,6 +123,7 @@ export function Gallery({
 
       <div
         ref={trackRef}
+        data-count={items.length}
         className="gallery-track flex gap-4 overflow-x-auto snap-x snap-mandatory pb-2 select-none"
         onPointerDown={(e) => {
           const el = trackRef.current;

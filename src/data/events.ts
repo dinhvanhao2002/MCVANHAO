@@ -6,7 +6,7 @@ export const events = [
     place: "",
     role: "MC dẫn chương trình",
     cover: 6,
-    album: [6, 1, 5, 4, 7],
+    album: [6],
     video: "",
     body: `MC Year End Party 2025 – Tiệc tổng kết cuối năm
 Đảm nhận vai trò MC dẫn dắt và kết nối toàn bộ mạch chương trình tiệc tổng kết cuối năm của doanh nghiệp, góp phần tạo nên bầu không khí trang trọng, ấm cúng và bùng nổ năng lượng cho toàn thể khách mời.

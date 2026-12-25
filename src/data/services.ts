@@ -2,23 +2,23 @@ export const services = [
   [
     "Year End Party",
     "Cùng tập thể nhìn lại một năm qua các phần tổng kết, vinh danh và giao lưu.",
-    1,
+    6,
   ],
-  ["Gala Dinner", "Kết nối phần tiệc, biểu diễn và trò chơi giữa các bàn.", 7],
+  ["Gala Dinner", "Kết nối phần tiệc, biểu diễn và trò chơi giữa các bàn.", 8],
   [
     "Hội nghị, hội thảo",
     "Giới thiệu diễn giả, chuyển chủ đề và điều phối hỏi đáp.",
-    5,
+    9,
   ],
   [
     "Khai trương, khánh thành",
     "Dẫn phần đón khách, phát biểu và nghi thức cắt băng.",
-    4,
+    8,
   ],
   [
     "Sinh nhật, kỷ niệm",
     "Gợi mở những kỷ niệm thân tình qua lời kể và lời chúc.",
-    3,
+    9,
   ],
   [
     "Sự kiện doanh nghiệp",
@@ -28,7 +28,7 @@ export const services = [
   [
     "Gameshow, giao lưu",
     "Hướng dẫn luật chơi và mời khán giả cùng tham gia.",
-    1,
+    8,
   ],
 ].map(([name, text, image]) => ({
   name: "MC " + name,

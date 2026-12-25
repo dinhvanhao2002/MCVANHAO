@@ -369,6 +369,13 @@ article {
   aspect-ratio: 4 / 5;
   background: #141414;
 }
+.gallery-track[data-count="2"] .gallery-card {
+  width: calc((100% - 16px) / 2);
+}
+.gallery-track[data-count="1"] .gallery-card {
+  width: 100%;
+  max-width: 480px;
+}
 .gallery-overlay {
   background: linear-gradient(
     to top,
